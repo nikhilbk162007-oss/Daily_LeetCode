@@ -3,34 +3,34 @@ public:
     bool isValid(string s){
         int cnt = 0;
 
-        for(char c : s){
-            if(c == '('){
+        for(char c:s){
+            if(c=='('){
                 cnt++;
-            } else {
+            } else{
                 cnt--;
             }
-
             if(cnt < 0){
                 return false;
             }
         }
-        return cnt == 0;
-    }
 
-    void allPara(string curr , vector<string>& allP , int n){
+        return cnt==0;
+    }
+    void solve(string curr, int n, vector<string>& allPara){
         if(curr.length() == 2*n){
             if(isValid(curr)){
-                allP.push_back(curr);
+                allPara.push_back(curr);
             }
             return;
         }
 
-        allPara(curr + '(',allP,n);
-        allPara(curr + ')',allP,n);
+        solve(curr+'(',n,allPara);
+        solve(curr+')',n,allPara);
     }
     vector<string> generateParenthesis(int n) {
-        vector<string> allP;
-        allPara("",allP,n);
-        return allP;
+        vector<string> allPara;
+        solve("",n,allPara);
+
+        return allPara;
     }
 };
