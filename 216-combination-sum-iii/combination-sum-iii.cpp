@@ -1,20 +1,20 @@
 class Solution {
 public:
-    void findCombination(int ind, int target,int k,vector<int>& arr,vector<int>& ds,vector<vector<int>>& ans){
-        if(ind == arr.size()){
-            if(target==0 && ds.size()==k){
-                ans.push_back(ds);
+    void findAll(int idx, int k, int target, vector<int>& arr, vector<int>& ans, vector<vector<int>>& allSubsets){
+        if(idx==arr.size()){
+            if(target==0 && ans.size()==k){
+                allSubsets.push_back(ans);
             }
             return;
         }
 
-        if(arr[ind] <= target && ds.size() < k){
-            ds.push_back(arr[ind]);
-            findCombination(ind+1,target-arr[ind],k,arr,ds,ans);
-            ds.pop_back();
+        if(arr[idx]<=target && ans.size()< k){
+            ans.push_back(arr[idx]);
+            findAll(idx+1,k,target-arr[idx],arr,ans,allSubsets);
+            ans.pop_back();
         }
 
-        findCombination(ind+1,target,k,arr,ds,ans);
+        findAll(idx+1,k,target,arr,ans,allSubsets);
     }
     vector<vector<int>> combinationSum3(int k, int n) {
         vector<int> arr;
@@ -22,10 +22,10 @@ public:
             arr.push_back(i);
         }
 
-        vector<int> ds;
-        vector<vector<int>> ans;
-        findCombination(0,n,k,arr,ds,ans);
+        vector<int> ans;
+        vector<vector<int>> allSubsets;
 
-        return ans;
+        findAll(0,k,n,arr,ans,allSubsets);
+        return allSubsets;
     }
 };
