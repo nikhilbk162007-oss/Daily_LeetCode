@@ -1,48 +1,48 @@
 class Solution {
 public:
-    bool isSafe(vector<string>& board,int row,int col,int n){
+    bool isSafe(int row, int col, vector<string>& board){
         for(int j=0;j<col;j++){
-            if(board[row][j] == 'Q'){
+            if(board[row][j]=='Q'){
                 return false;
             }
         }
         for(int i=0;i<row;i++){
-            if(board[i][col] == 'Q'){
+            if(board[i][col]=='Q'){
                 return false;
             }
         }
         for(int i=row,j=col;i>=0&&j>=0;i--,j--){
-            if(board[i][j] == 'Q'){
+            if(board[i][j]=='Q'){
                 return false;
             }
         }
-        for(int i=row,j=col;i>=0&&j<n;i--,j++){
-            if(board[i][j] == 'Q'){
+        for(int i=row,j=col;i>=0&&j>=0;i--,j++){
+            if(board[i][j]=='Q'){
                 return false;
             }
         }
 
         return true;
     }
-    void nQueens(int row,int n,vector<string>& board,vector<vector<string>>& ans){
+    void findAll(int row, int n, vector<vector<string>>& ans, vector<string>& board){
         if(row==n){
             ans.push_back(board);
             return;
         }
 
         for(int j=0;j<n;j++){
-            if(isSafe(board,row,j,n)){
+            if(isSafe(row,j,board)){
                 board[row][j] = 'Q';
-                nQueens(row+1,n,board,ans);
+                findAll(row+1,n,ans,board);
                 board[row][j] = '.';
             }
         }
     }
     vector<vector<string>> solveNQueens(int n) {
-        vector<string>board(n,string(n,'.'));
+        vector<string> board(n,string(n,'.'));
         vector<vector<string>> ans;
 
-        nQueens(0,n,board,ans);
+        findAll(0,n,ans,board);
         return ans;
     }
 };
