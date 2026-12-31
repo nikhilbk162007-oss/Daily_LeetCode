@@ -1,7 +1,7 @@
 class Solution {
 public:
     void solve(int index,string digits,string output,string mapping[],vector<string>& ans){
-        if(index >= digits.length()){
+        if(index == digits.length()){
             ans.push_back(output);
             return;
         }
